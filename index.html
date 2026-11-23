@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alejandra Fernández · Portfolio</title>
+<meta name="description" content="Portfolio de Alejandra Fernández, docente y diseñadora de recursos educativos digitales: juegos, apps, realidad aumentada y humanos digitales con IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-occasion: una vidriera cálida y profesional, como una lámina escolar bien impresa
+   IDEA el Bañado La Estrella al amanecer: un puente que cruza el agua, cada trabajo es una estación del recorrido
+   PICTURE escena ilustrada del bañado con palmeras, lapacho en flor, garza y un puente de madera
+   COLOUR laguna #0d5c74 dominante, verde bañado #3f8f4e de apoyo, rosa lapacho #e8508a acento, blanco
+   TYPE Baloo 2 (títulos, letra de cartel escolar) + Nunito Sans (texto)
+   LAYOUT laptop: título arriba sobre la escena a todo el ancho; teléfono: título, escena, botones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1a20);--ink:light-dark(#13262e,#e9f3f5);--soft:light-dark(#4b6470,#a9c0c8);--lag:#0d5c74;--lag2:light-dark(#e3f1f4,#11303a);--ver:#3f8f4e;--rosa:#e8508a;--card:light-dark(#ffffff,#10252d);--line:light-dark(#d5e4e8,#1f3e48)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Nunito Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+img,svg{max-width:100%}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:10;background:var(--lag);color:#fff;padding:10px max(5vw,16px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px}
+nav b{font-family:"Baloo 2",sans-serif;font-size:20px;margin-right:auto}
+nav a{text-decoration:none;font-weight:700;font-size:15px;padding:8px 2px}
+nav a:hover,nav a:focus-visible{text-decoration:underline}
+.hero{background:var(--lag);color:#fff;padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center}
+.av{width:96px;height:96px;border-radius:50%;background:var(--rosa);display:grid;place-items:center;font:800 38px "Baloo 2",sans-serif;border:4px solid #fff}
+.hero h1{font-size:clamp(36px,5.4vw,58px)}
+.hero p.role{font-size:clamp(18px,2vw,22px);margin:6px 0 0;color:#cfe9ef;max-width:46ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid #fff}
+.btn.p{background:var(--rosa);border-color:var(--rosa);color:#fff}
+.btn:hover,.btn:focus-visible{filter:brightness(1.08);outline:3px solid #ffd2e2;outline-offset:2px}
+.scene{display:block;width:100%;height:clamp(200px,30vw,360px);margin-top:28px}
+.bio{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px;align-items:start}
+.bio p{margin:0 0 12px;font-size:17px;max-width:62ch}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fact{background:var(--lag2);border-radius:16px;padding:16px}
+.fact b{display:block;font:800 34px/1 "Baloo 2",sans-serif;color:var(--lag)}
+:root[data-theme=dark] .fact b{color:#7fd0e2}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .fact b{color:#7fd0e2}}
+.fact span{font-size:15px;color:var(--soft)}
+h2{font-size:clamp(32px,4vw,44px);margin-bottom:10px}
+.lead{color:var(--soft);margin:0 0 22px;max-width:60ch}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.skill{border-top:5px solid var(--ver);background:var(--card);border-radius:4px 4px 16px 16px;padding:18px;box-shadow:0 1px 0 var(--line)}
+.skill:nth-child(2){border-color:var(--rosa)}.skill:nth-child(3){border-color:var(--lag)}
+.skill h3{font-size:24px;margin-bottom:6px}
+.skill p{margin:0;color:var(--soft)}
+.alt{background:var(--lag2)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.chip{font:700 15px "Nunito Sans",sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--lag);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--lag);color:#fff}
+.chip:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;border:1px solid var(--line)}
+.card svg{display:block;width:100%;height:150px}
+.card .in{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font-size:23px}
+.card p{margin:0;color:var(--soft);font-size:15.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--lag2);color:var(--ink)}
+.card a.go{margin-top:auto;align-self:flex-start;font-weight:700;color:var(--rosa);text-decoration:none;padding:10px 0 0}
+.card a.go:hover,.card a.go:focus-visible{text-decoration:underline}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.tl{list-style:none;margin:0;padding:0;border-left:4px solid var(--ver)}
+.tl li{position:relative;padding:0 0 20px 22px}
+.tl li::before{content:"";position:absolute;left:-12px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ver)}
+.tl .yr{font-weight:800;color:var(--ver);white-space:nowrap}
+.tl h3{font-size:21px;margin:2px 0}
+.tl p{margin:0;color:var(--soft);font-size:15.5px}
+.cta{background:var(--rosa);color:#fff;text-align:left}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
+.cta h2{margin:0}
+.cta p{margin:6px 0 0;font-size:17px}
+.cta .btn{border-color:#fff}
+.cta .btn.p{background:#fff;color:#b8235c;border-color:#fff}
+footer{background:var(--lag);color:#cfe9ef;font-size:14px;padding:22px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:860px){.bio,.cols{grid-template-columns:minmax(0,1fr)}.skills{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero .top{grid-template-columns:minmax(0,1fr)}.av{width:76px;height:76px;font-size:30px}.cta .wrap{grid-template-columns:minmax(0,1fr)}nav b{width:100%}}
+@media(prefers-reduced-motion:no-preference){.garza{animation:fly 9s ease-in-out infinite}@keyframes fly{50%{transform:translate(18px,-8px)}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Alejandra Fernández</b><a href="#trabajos">Trabajos</a><a href="#formacion">Formación</a><a href="#contacto">Contacto</a></div></nav>
+
+<header class="band hero" id="inicio">
+<div class="wrap top">
+  <div class="av" aria-hidden="true">AF</div>
+  <div>
+    <h1>Alejandra Fernández</h1>
+    <p class="role">Docente y diseñadora de recursos educativos digitales. Juegos, apps, realidad aumentada y humanos digitales creados con IA.</p>
+  </div>
+  <div class="btns">
+    <a class="btn p" href="#trabajos">Ver trabajos</a>
+    <a class="btn" href="#contacto">Contacto</a>
+  </div>
+</div>
+<svg class="scene" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Ilustración del Bañado La Estrella con un puente de madera, palmeras y un lapacho en flor">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d5c74"/><stop offset="1" stop-color="#5fb3c4"/></linearGradient>
+    <linearGradient id="agua" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc7d4"/><stop offset="1" stop-color="#1f7c8f"/></linearGradient>
+    <g id="palma"><path d="M0 0 C-3 -60 3 -120 0 -170" stroke="#5a4632" stroke-width="9" fill="none"/><path d="M0 -170 q-60 -10 -90 25 q45 -35 90 -25 q-40 -40 -95 -40 q60 0 95 40 q10 -55 -20 -90 q35 30 20 90 q45 -45 100 -35 q-60 0 -100 35 q60 -20 95 20 q-45 -25 -95 -20z" fill="#2f7a3f"/></g>
+    <g id="junco"><path d="M0 0 q-6 -40 -2 -70 M8 0 q4 -35 12 -58 M-8 0 q-10 -30 -20 -45" stroke="#3f8f4e" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+  </defs>
+  <rect width="1200" height="360" fill="url(#sky)"/>
+  <circle cx="960" cy="120" r="54" fill="#ffd6a3"/>
+  <circle cx="960" cy="120" r="80" fill="#ffd6a3" opacity=".25"/>
+  <path d="M0 250 Q200 225 420 245 T860 240 T1200 236 V360 H0Z" fill="#2b6e5a" opacity=".55"/>
+  <rect y="255" width="1200" height="105" fill="url(#agua)"/>
+  <g fill="#ffffff" opacity=".35"><rect x="120" y="285" width="140" height="3" rx="2"/><rect x="520" y="310" width="200" height="3" rx="2"/><rect x="880" y="292" width="120" height="3" rx="2"/><rect x="300" y="335" width="160" height="3" rx="2"/></g>
+  <use href="#palma" x="110" y="262"/><use href="#palma" transform="translate(190 268) scale(.75)"/>
+  <use href="#palma" x="1080" y="262"/>
+  <g transform="translate(330 262)"><path d="M0 0 C-2 -40 4 -80 2 -110" stroke="#5a4632" stroke-width="12" fill="none"/>
+    <circle cx="-30" cy="-120" r="48" fill="#e8508a"/><circle cx="30" cy="-130" r="52" fill="#f06aa0"/><circle cx="0" cy="-160" r="44" fill="#d93f7b"/><circle cx="45" cy="-95" r="30" fill="#e8508a"/><circle cx="-50" cy="-90" r="26" fill="#f06aa0"/></g>
+  <g stroke="#7a5233" stroke-width="7" stroke-linecap="round">
+    <path d="M420 262 Q640 170 860 262" fill="none" stroke="#9b6a3f" stroke-width="12"/>
+    <line x1="470" y1="236" x2="470" y2="300"/><line x1="560" y1="208" x2="560" y2="300"/><line x1="640" y1="200" x2="640" y2="300"/><line x1="720" y1="208" x2="720" y2="300"/><line x1="810" y1="236" x2="810" y2="300"/>
+    <path d="M420 238 Q640 146 860 238" fill="none" stroke-width="5"/>
+  </g>
+  <g class="garza" fill="#ffffff"><path d="M760 120 q30 -14 60 0 q-30 -6 -60 0z"/><path d="M790 116 q-20 -26 -50 -22 q32 4 50 22z"/><path d="M790 116 q22 -24 52 -20 q-32 2 -52 20z"/></g>
+  <use href="#junco" x="60" y="300"/><use href="#junco" x="400" y="320"/><use href="#junco" x="900" y="310"/><use href="#junco" x="1150" y="325"/>
+</svg>
+</header>
+
+<section class="band"><div class="wrap bio">
+  <div>
+    <h2>Sobre mí</h2>
+    <p>Soy docente de nivel primario en El Colorado, Formosa, con 12 años de experiencia. Diseño recursos educativos digitales con herramientas de inteligencia artificial: juegos, apps, experiencias de realidad aumentada y humanos digitales que conversan con los estudiantes.</p>
+    <p>Pongo el foco en lo pedagógico: propuestas accesibles e inclusivas, pensadas para chicos que aprenden distinto y para escuelas con pocos recursos tecnológicos. Muchos de mis trabajos funcionan sin internet y se proyectan en el aula.</p>
+    <p>Busco sumarme a proyectos de diseño instruccional, desarrollo de contenidos y capacitación docente en tecnología e IA, en modalidad remota.</p>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>12</b><span>años como docente de primaria</span></div>
+    <div class="fact"><b>10</b><span>recursos digitales publicados</span></div>
+    <div class="fact"><b>4</b><span>humanos digitales con voz e IA</span></div>
+    <div class="fact"><b>2027</b><span>Lic. en Tecnología Educativa (UTN)</span></div>
+  </div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+  <h2>Qué hago</h2>
+  <div class="skills">
+    <div class="skill"><h3>Recursos y juegos educativos</h3><p>Apps instalables y juegos para proyectar en el aula, con explicaciones paso a paso y mensajes de aliento.</p></div>
+    <div class="skill"><h3>Realidad aumentada</h3><p>Láminas que cobran vida con el celular: personajes 3D, escenas y recorridos por la historia de Formosa.</p></div>
+    <div class="skill"><h3>Humanos digitales con IA</h3><p>Personajes históricos que conversan por voz con los estudiantes, con bases de conocimiento curadas.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="trabajos"><div class="wrap">
+  <h2>Trabajos</h2>
+  <p class="lead">Todos están publicados y se pueden abrir desde el celular o la computadora.</p>
+  <div class="chips" role="group" aria-label="Filtrar trabajos">
+    <button class="chip" id="f-todos" data-f="todos" aria-pressed="true">Todos</button>
+    <button class="chip" id="f-app" data-f="app" aria-pressed="false">Apps y juegos</button>
+    <button class="chip" id="f-ra" data-f="ra" aria-pressed="false">Realidad aumentada</button>
+    <button class="chip" id="f-hd" data-f="hd" aria-pressed="false">Humanos digitales</button>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band alt" id="formacion"><div class="wrap cols">
+  <div>
+    <h2>Experiencia</h2>
+    <ol class="tl">
+      <li><span class="yr">Actualidad</span><h3>Docente del Taller Integrador</h3><p>Postítulo en Educación Tecnológica. Acompaño a docentes en ejercicio a diseñar e implementar proyectos con herramientas digitales.</p></li>
+      <li><span class="yr">2015 – actualidad</span><h3>Docente de Nivel Primario</h3><p>EPEP N.° 480, El Colorado, Formosa. Programación con 3.er grado en feria de ciencias, mapa interactivo del Bañado La Estrella y recursos digitales para el aula.</p></li>
+    </ol>
+  </div>
+  <div>
+    <h2>Formación</h2>
+    <ol class="tl">
+      <li><span class="yr">2026 – 2027</span><h3>Licenciatura en Tecnología Educativa</h3><p>Universidad Tecnológica Nacional (UTN), en curso.</p></li>
+      <li><span class="yr">2026</span><h3>Trayecto Formativo Auxiliar en IA</h3><p>ISFD República Federal de Alemania.</p></li>
+      <li><span class="yr">2020 – 2022</span><h3>Técnica Superior en Desarrollo de Software</h3><p>ISFD República Federal de Alemania.</p></li>
+      <li><span class="yr">2015</span><h3>Profesora en Educación Primaria con Orientación Rural</h3><p>ISFD «Nación Latinoamericana».</p></li>
+    </ol>
+  </div>
+</div></section>
+
+<section class="band cta" id="contacto"><div class="wrap">
+  <div>
+    <h2>¿Trabajamos juntos?</h2>
+    <p>Escribime: alejandrafer346@gmail.com</p>
+  </div>
+  <div class="btns">
+    <a class="btn p" href="mailto:alejandrafer346@gmail.com">Enviar un correo</a>
+    <a class="btn" href="https://www.linkedin.com/in/alejandra-fern%C3%A1ndez-6869b3376">LinkedIn</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>Alejandra Fernández · El Colorado, Formosa, Argentina</span><span>Recursos creados con herramientas de inteligencia artificial</span></div></footer>
+
+<script>
+{
+const B='https://cuentaalumnos.github.io/';
+const T=[
+ {t:'Cruzando el puente',k:'app',d:'App instalable con actividades de Lengua y Matemática para la articulación entre 6.º grado y 1.er año. Explica cada respuesta paso a paso y funciona sin internet.',g:['App','Lengua','Matemática','Offline'],u:B+'cruzando-el-puente/',c:'#3f8f4e'},
+ {t:'El fantasma de la maestra Ana',k:'app',d:'Juego de ortografía por equipos: hay que encontrar el error en los carteles del pueblo antes de que ataque el fantasma. Repasa B/V, C/S/Z y H.',g:['Juego','Ortografía','Por equipos'],u:B+'cruzando-el-puente/fantasma.html',c:'#e8508a'},
+ {t:'¡Corré El Colorado!',k:'app',d:'Juego de realidad mixta para recorrer y conocer el pueblo de El Colorado moviéndose y jugando.',g:['Juego','Realidad mixta','Comunidad'],u:B+'camina-el-colorado./',c:'#0d5c74'},
+ {t:'Mi escuela aumentada',k:'ra',d:'Aula aumentada con 18 láminas que cobran vida con el celular: modelos 3D, voz y cuestionarios. Trabajo en equipo con Magali Benítez y Melina Acosta.',g:['Realidad aumentada','3D','Trabajo en equipo'],u:B+'mi-escuela-aumentada/',c:'#3f8f4e'},
+ {t:'Lente DIA · El mapa y el monte',k:'ra',d:'Se imprime la lámina, se la enfoca con el celular y aparecen el Comandante Fontana y el Cacique Taigoyé en su escenario.',g:['Realidad aumentada','Historia de Formosa'],u:B+'lente-mapa-y-monte/',c:'#e8508a'},
+ {t:'Fontana en realidad aumentada',k:'ra',d:'Humano digital que aparece parado sobre una lámina impresa y responde por voz o por escrito.',g:['Realidad aumentada','Humano digital','Voz'],u:B+'fontana-costanera/',c:'#0d5c74'},
+ {t:'San Martín, diálogo con el Libertador',k:'hd',d:'Los estudiantes conversan por voz con José de San Martín en sus últimos años, en Boulogne-sur-Mer. Recreación educativa hecha con IA.',g:['Humano digital','Historia','Voz'],u:B+'sanmartin-dialogo/',c:'#3f8f4e'},
+ {t:'Cacique Taigoyé',k:'hd',d:'Humano digital del líder qom del siglo XIX, con base de conocimiento sobre su historia, su territorio y su identidad cultural (EIB).',g:['Humano digital','EIB','Pueblo qom'],u:B+'cacique-taigoye./',c:'#e8508a'},
+ {t:'Expedición por Formosa',k:'hd',d:'Escenario multiagente donde cuatro personajes conversan entre sí en la Vuelta Fermoza, el río Bermejo y el Bañado La Estrella.',g:['Multiagente','Geografía','Formosa'],u:B+'escenario-formosa/',c:'#0d5c74'},
+ {t:'El mapa y el monte',k:'hd',d:'Historia breve entre Fontana y Taigoyé: el monte ya tenía nombres. Incluye palabras en lengua qom.',g:['Multiagente','Interculturalidad'],u:B+'Personajes-futuristas-Fontana-y-Taigoye/',c:'#3f8f4e'}
+];
+const art=(k,c)=>{
+ const bg='<rect width="400" height="150" fill="'+c+'"/><circle cx="350" cy="30" r="70" fill="#fff" opacity=".12"/><circle cx="40" cy="140" r="60" fill="#000" opacity=".08"/>';
+ if(k==='app')return bg+'<rect x="150" y="18" width="100" height="150" rx="16" fill="#fff"/><rect x="160" y="34" width="80" height="100" rx="6" fill="'+c+'" opacity=".2"/>'+[0,1,2,3].map(i=>'<rect x="'+(168+(i%2)*38)+'" y="'+(42+Math.floor(i/2)*44)+'" width="30" height="36" rx="6" fill="'+c+'" opacity="'+(.5+i*.12)+'"/>').join('')+'<circle cx="112" cy="70" r="16" fill="#ffd6a3"/><path d="M282 52 l10 -20 l10 20 l22 3 l-16 15 l4 22 l-20 -11 l-20 11 l4 -22 l-16 -15z" fill="#ffd6a3"/>';
+ if(k==='ra')return bg+'<rect x="70" y="70" width="140" height="66" rx="4" fill="#fff" opacity=".9" transform="skewX(-18)"/><rect x="215" y="16" width="86" height="134" rx="14" fill="#13262e"/><rect x="223" y="28" width="70" height="110" rx="6" fill="#7cc7d4"/><circle cx="258" cy="70" r="13" fill="#ffd6a3"/><rect x="246" y="84" width="24" height="34" rx="8" fill="'+c+'"/><path d="M150 80 L215 70 M150 118 L215 128" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/>';
+ return bg+'<circle cx="170" cy="62" r="30" fill="#ffd6a3"/><path d="M120 150 q50 -70 100 0z" fill="#fff"/><path d="M150 50 q20 -30 45 -8 q-10 -22 -45 8z" fill="#3b2a20"/>'+[0,1,2].map(i=>'<path d="M'+(225+i*16)+' '+(48-i*4)+' q'+(10+i*4)+' 16 0 '+(32+i*8)+'" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity="'+(1-i*.25)+'"/>').join('');
+};
+const grid=document.getElementById('grid');
+const draw=f=>{grid.innerHTML=T.filter(w=>f==='todos'||w.k===f).map(w=>'<article class="card"><svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+art(w.k,w.c)+'</svg><div class="in"><h3>'+w.t+'</h3><p>'+w.d+'</p><div class="tags">'+w.g.map(x=>'<span class="tag">'+x+'</span>').join('')+'</div><a class="go" href="'+w.u+'" target="_blank" rel="noopener">Abrir el trabajo →</a></div></article>').join('')};
+document.querySelectorAll('.chip').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));draw(b.dataset.f)}));
+draw('todos');
+}
+</script>
+</body>
+</html>
